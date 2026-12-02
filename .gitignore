@@ -1,0 +1,42 @@
+# --- Secrets (never commit) ---
+.env
+.env.*
+!.env.example
+client_secret*.json
+*_token.json
+token.json
+credentials*.json
+*.pem
+*.key
+
+# --- Dependencies ---
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# --- Large models (encoder alone is ~650 MB, over GitHub's 100 MB limit) ---
+kit/models/
+*.onnx
+*.bin
+
+# --- Rendered output / build artifacts ---
+studio/out/
+out/
+dist/
+build/
+*.mp4
+*.mov
+*.webm
+*.m4a
+.remotion/
+.cache/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

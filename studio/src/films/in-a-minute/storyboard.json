@@ -1,0 +1,836 @@
+{
+ "slug": "in-a-minute",
+ "title": "NOW",
+ "habit": "A dad says 'in a minute' until his son stops asking him to play",
+ "mode": "2d",
+ "fps": 30,
+ "music": [
+  {
+   "name": "sad",
+   "startSec": 0,
+   "endSec": 131,
+   "volume": 0.5
+  },
+  {
+   "name": "warm",
+   "startSec": 130,
+   "endSec": 183,
+   "volume": 0.55
+  }
+ ],
+ "ambience": [
+  {
+   "name": "amb-room",
+   "startSec": 5.2,
+   "endSec": 52.8,
+   "volume": 1.8
+  },
+  {
+   "name": "amb-night",
+   "startSec": 53.2,
+   "endSec": 73.8,
+   "volume": 1.6
+  },
+  {
+   "name": "amb-city",
+   "startSec": 79.2,
+   "endSec": 103.8,
+   "volume": 1.5
+  },
+  {
+   "name": "amb-room",
+   "startSec": 104.2,
+   "endSec": 125.8,
+   "volume": 1.8
+  },
+  {
+   "name": "amb-night",
+   "startSec": 126.2,
+   "endSec": 150.8,
+   "volume": 1.6
+  },
+  {
+   "name": "amb-room",
+   "startSec": 151.2,
+   "endSec": 158.8,
+   "volume": 1.8
+  },
+  {
+   "name": "amb-birds",
+   "startSec": 159.2,
+   "endSec": 176.8,
+   "volume": 1.3
+  }
+ ],
+ "shots": [
+  {
+   "id": "s01",
+   "beat": 1,
+   "kind": "card",
+   "seconds": 5,
+   "what": "Opening line on black: A minute is longer for a child."
+  },
+  {
+   "id": "s02",
+   "beat": 2,
+   "kind": "story",
+   "seconds": 10,
+   "what": "Wide: dim study at night, hall light at the open entrance. Dad types at a desk, laptop glow. Theo (curls, teal goggles) walks in holding a cardboard rocket with no nose cone. White: Dad? Play? Orange: In a minute.",
+   "foley": [
+    "Theo footsteps",
+    "dad typing"
+   ],
+   "sfx": [
+    {
+     "at": 5.6,
+     "name": "cloth",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s03",
+   "beat": 2,
+   "kind": "story",
+   "seconds": 5,
+   "what": "Close on Dad's face lit by the screen, eyes on the screen. Orange: Almost done.",
+   "foley": [
+    "typing"
+   ],
+   "sfx": [
+    {
+     "at": 1.5,
+     "name": "mouse-click",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s04",
+   "beat": 2,
+   "kind": "insert",
+   "seconds": 4,
+   "what": "Insert: the rocket, grey cardboard, a hole where the nose cone should be, held in small black hands.",
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "cloth",
+     "volume": 0.5
+    },
+    {
+     "at": 1.6,
+     "name": "sigh",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s05",
+   "beat": 2,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, clock 6:10 PM. Theo holds rocket (smaller, slower each time). Orange: In a minute.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-2",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s06",
+   "beat": 2,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, clock 6:40 PM. Theo holds ball (smaller, slower each time). Orange: In a minute.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-2",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s07",
+   "beat": 2,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, clock 7:05 PM. Theo holds cards (smaller, slower each time). Orange: In a minute.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-2",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s08",
+   "beat": 2,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, clock 7:30 PM. Theo holds book (smaller, slower each time). Orange: In a minute.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-2",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s09",
+   "beat": 2,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, clock 8:00 PM. Theo holds drawing (smaller, slower each time). Orange: In a minute.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-2",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "beat": 2,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, clock 8:20 PM. Theo holds rocket (smaller, slower each time). Orange: In a minute.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-2",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "beat": 2,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, clock 8:40 PM. Theo holds none (smaller, slower each time). Orange: In a minute.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-2",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "beat": 3,
+   "kind": "story",
+   "seconds": 10,
+   "what": "Theo at the entrance whispers: ...Dad? Dad does not look: In a minute. Theo lowers the rocket and walks away.",
+   "foley": [
+    "Theo footsteps leaving",
+    "typing"
+   ],
+   "sfx": [
+    {
+     "at": 2.2,
+     "name": "cloth",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s13",
+   "beat": 3,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, nobody at the entrance. Clock 9:05 PM. Orange: Almost done.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-3",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s14",
+   "beat": 3,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, nobody at the entrance. Clock 9:20 PM. Orange: One more.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-3",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s15",
+   "beat": 3,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, nobody at the entrance. Clock 9:40 PM. Orange: In a minute.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-3",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s16",
+   "beat": 3,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, nobody at the entrance. Clock 10:00 PM. Orange: Almost done.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-3",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s17",
+   "beat": 3,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Same entrance framing, nobody at the entrance. Clock 10:30 PM. Orange: In a minute.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "key-3",
+     "volume": 0.5
+    },
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s18",
+   "beat": 3,
+   "kind": "story",
+   "seconds": 7,
+   "what": "Dad stops, looks at the empty entrance, stands, walks to it. White: Theo?",
+   "foley": [
+    "Dad footsteps"
+   ],
+   "sfx": [
+    {
+     "at": 2,
+     "name": "cloth",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s19",
+   "beat": 3,
+   "kind": "story",
+   "seconds": 10,
+   "what": "Theo's bedroom, night. Theo sits alone on a beanbag with the rocket. Dad stands in the hall entrance. White: Theo? Theo: It's okay.",
+   "foley": [
+    "Dad footsteps"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "door-open",
+     "volume": 0.5
+    },
+    {
+     "at": 5,
+     "name": "sigh",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s20",
+   "beat": 3,
+   "kind": "story",
+   "seconds": 7,
+   "what": "Close on Theo, eyes sad, not looking up. Slow push-in.",
+   "sfx": [
+    {
+     "at": 1.5,
+     "name": "heartbeat",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s21",
+   "beat": 3,
+   "kind": "insert",
+   "seconds": 4,
+   "what": "Insert: the rocket on the rug, and beside it on the floor the red nose cone, never fixed on.",
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "cloth",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s22",
+   "beat": 3,
+   "kind": "card",
+   "seconds": 5,
+   "what": "Interstitial on black: Minutes. Evenings. Childhood."
+  },
+  {
+   "id": "s23",
+   "beat": 4,
+   "kind": "story",
+   "seconds": 10,
+   "what": "Dusk outside the house. Dad carries a bin bag to the fence; the old neighbour (cap, glasses) leans on it. Neighbour: Mine stopped asking.",
+   "foley": [
+    "Dad footsteps on pavement"
+   ],
+   "sfx": [
+    {
+     "at": 1.5,
+     "name": "cloth",
+     "volume": 0.3
+    }
+   ]
+  },
+  {
+   "id": "s24",
+   "beat": 4,
+   "kind": "story",
+   "seconds": 5,
+   "what": "Close on Dad, eyes down.",
+   "sfx": [
+    {
+     "at": 1.2,
+     "name": "sigh",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s25",
+   "beat": 4,
+   "kind": "story",
+   "seconds": 6,
+   "what": "Close on the neighbour, warm streetlight. Yellow advice: Work waits. Boys don't.",
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "cloth",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s26",
+   "beat": 4,
+   "kind": "insert",
+   "seconds": 4,
+   "what": "Insert: an upstairs window, lit, a small silhouette with a rocket.",
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "clock-tick",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s27",
+   "beat": 5,
+   "kind": "story",
+   "seconds": 10,
+   "what": "Study at dusk. Dad at the desk, Theo small at the entrance with the rocket. Inner fight: orange In a minute / Just this email / Almost done vs quiet white: Now.",
+   "foley": [
+    "typing"
+   ],
+   "sfx": [
+    {
+     "at": 0.4,
+     "name": "heartbeat",
+     "volume": 0.35
+    }
+   ]
+  },
+  {
+   "id": "s28",
+   "beat": 5,
+   "kind": "insert",
+   "seconds": 4,
+   "what": "Insert: laptop screen with an email draft, a Send button, his finger hovering over the keys.",
+   "sfx": [
+    {
+     "at": 0.2,
+     "name": "key-4",
+     "volume": 0.5
+    },
+    {
+     "at": 2.4,
+     "name": "mouse-click",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s29",
+   "beat": 5,
+   "kind": "story",
+   "seconds": 8,
+   "what": "Dad closes the laptop, stands. White: Now. Theo, eyes wide: Really?",
+   "foley": [
+    "Dad footsteps"
+   ],
+   "sfx": [
+    {
+     "at": 0.3,
+     "name": "laptop-close",
+     "volume": 0.8
+    },
+    {
+     "at": 1,
+     "name": "cloth",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s30",
+   "beat": 6,
+   "kind": "story",
+   "seconds": 11,
+   "what": "Warm bedroom light. Dad and Theo on beanbags tape the red cone onto the rocket.",
+   "sfx": [
+    {
+     "at": 1,
+     "name": "cloth",
+     "volume": 0.5
+    },
+    {
+     "at": 2.2,
+     "name": "page-flip",
+     "volume": 0.4
+    },
+    {
+     "at": 3.5,
+     "name": "marker-tap",
+     "volume": 0.5
+    },
+    {
+     "at": 5,
+     "name": "cloth",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s31",
+   "beat": 6,
+   "kind": "insert",
+   "seconds": 4,
+   "what": "Insert: the finished rocket, the red nose cone the only colour. Colour returns.",
+   "sfx": [
+    {
+     "at": 0.5,
+     "name": "marker-tap",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s32",
+   "beat": 6,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Warm room montage: Dad and Theo play (cards), both happy.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "cloth",
+     "volume": 0.5
+    },
+    {
+     "at": 0.6,
+     "name": "plate-1",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s33",
+   "beat": 6,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Warm room montage: Dad and Theo play (ball), both happy.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "cloth",
+     "volume": 0.5
+    },
+    {
+     "at": 0.6,
+     "name": "cup-down",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s34",
+   "beat": 6,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Warm room montage: Dad and Theo play (book), both happy.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "cloth",
+     "volume": 0.5
+    },
+    {
+     "at": 0.6,
+     "name": "page-flip",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s35",
+   "beat": 6,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Warm room montage: Dad and Theo play (drawing), both happy.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "cloth",
+     "volume": 0.5
+    },
+    {
+     "at": 0.6,
+     "name": "marker-tap",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s36",
+   "beat": 6,
+   "kind": "montage",
+   "seconds": 1,
+   "what": "Warm room montage: Dad and Theo play (rocket), both happy.",
+   "sfx": [
+    {
+     "at": 0.1,
+     "name": "cloth",
+     "volume": 0.5
+    },
+    {
+     "at": 0.6,
+     "name": "whoosh",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s37",
+   "beat": 6,
+   "kind": "insert",
+   "seconds": 5,
+   "what": "Calendar: OCTOBER, green checks fill in. Label: A FEW WEEKS LATER.",
+   "foley": [
+    "marker tap on every check"
+   ]
+  },
+  {
+   "id": "s38",
+   "beat": 6,
+   "kind": "story",
+   "seconds": 8,
+   "what": "Same entrance framing as the loop, warm light. Dad at the desk. Theo at the entrance: Dad? Pl- Dad closes the laptop at once: Now!",
+   "foley": [
+    "Dad footsteps"
+   ],
+   "sfx": [
+    {
+     "at": 3.2,
+     "name": "laptop-close",
+     "volume": 0.8
+    }
+   ]
+  },
+  {
+   "id": "s39",
+   "beat": 6,
+   "kind": "story",
+   "seconds": 13,
+   "what": "Hill at sunset, colour returns. Theo throws the rocket, it arcs up; Dad and Theo run after it, then stand together, arms up.",
+   "foley": [
+    "both footsteps on grass"
+   ],
+   "sfx": [
+    {
+     "at": 2.5,
+     "name": "whoosh",
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "id": "s40",
+   "beat": 6,
+   "kind": "story",
+   "seconds": 5,
+   "what": "Close: Dad and Theo side by side, happy, Theo blushing. Slow push-in.",
+   "sfx": [
+    {
+     "at": 1,
+     "name": "cloth",
+     "volume": 0.4
+    }
+   ]
+  },
+  {
+   "id": "s41",
+   "beat": 7,
+   "kind": "card",
+   "seconds": 6,
+   "what": "End card: NOW in spaced serif caps, italic line: A minute is a long time to a boy."
+  }
+ ],
+ "short": {
+  "hook": "He said \"in a minute.\" Every night.",
+  "segments": [
+   {
+    "startSec": 5,
+    "endSec": 13
+   },
+   {
+    "startSec": 24,
+    "endSec": 31,
+    "zoom": 1.4,
+    "focusX": 700
+   },
+   {
+    "startSec": 53,
+    "endSec": 61,
+    "zoom": 1.6,
+    "focusX": 800
+   },
+   {
+    "startSec": 94,
+    "endSec": 100,
+    "zoom": 1.8,
+    "focusX": 1300
+   },
+   {
+    "startSec": 118,
+    "endSec": 126
+   },
+   {
+    "startSec": 159,
+    "endSec": 168
+   },
+   {
+    "startSec": 177,
+    "endSec": 183
+   }
+  ],
+  "voice": {
+   "lines": [
+    {
+     "at": 0.5,
+     "who": "narrator",
+     "text": "Every night, he said the same two words.",
+     "generated": true
+    },
+    {
+     "at": 5.7,
+     "who": "dad",
+     "text": "In a minute.",
+     "generated": true
+    },
+    {
+     "at": 16,
+     "who": "narrator",
+     "text": "Until his son stopped asking.",
+     "generated": true
+    },
+    {
+     "at": 30.3,
+     "who": "dad",
+     "text": "Now.",
+     "volume": 0.8,
+     "generated": true
+    }
+   ]
+  }
+ }
+}
