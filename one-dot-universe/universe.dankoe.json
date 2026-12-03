@@ -1,0 +1,9 @@
+{
+  "lines": ["everything begins with one small thing."],
+  "depth": 9,
+  "seed": 5,
+  "light": false,
+  "hold": 51,
+  "template": "universe.html",
+  "out": "from-one-dot-to-an-entire-universe.mp4"
+}

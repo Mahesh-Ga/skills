@@ -105,18 +105,17 @@ def ig_graph(method, path, params):
     return data
 
 
-def run_instagram(job, up, caption, share_to_feed):
-    user_id, token = ig_creds()
-    job.update(stage="container", message="Creating Reel container…")
-    container = ig_graph("POST", f"/{user_id}/media", {
+def ig_create_container(user_id, caption, share_to_feed):
+    return ig_graph("POST", f"/{user_id}/media", {
         "media_type": "REELS",
         "upload_type": "resumable",
         "caption": caption,
         "share_to_feed": "true" if share_to_feed else "false",
-    })
-    cid = container["id"]
+    })["id"]
 
-    job.update(stage="uploading", message="Sending video to Instagram…")
+
+def ig_send_video(job, up, cid, token):
+    """POST the file to rupload once. Returns None on success, else an error message."""
     body = ProgressFile(up["path"], lambda p: job.update(progress=p))
     try:
         r = requests.post(f"{IG_RUPLOAD}/{cid}", data=body, timeout=None, headers={
@@ -124,12 +123,61 @@ def run_instagram(job, up, caption, share_to_feed):
             "offset": "0",
             "file_size": str(up["size"]),
         })
+    except requests.RequestException as e:
+        return f"network error: {e}"
     finally:
         body.close()
-    data = r.json() if r.content else {}
-    if not r.ok or data.get("success") is False or "debug_info" in data:
-        msg = (data.get("debug_info") or {}).get("message") or r.text
-        raise RuntimeError(f"Instagram upload failed: {msg}")
+    try:
+        data = r.json() if r.content else {}
+    except ValueError:
+        data = {}
+    if r.ok and data.get("success") is not False and "debug_info" not in data:
+        return None
+    print(f"[instagram] rupload failed for container {cid}: HTTP {r.status_code} {r.text[:1000]}", flush=True)
+    return (data.get("debug_info") or {}).get("message") or r.text or f"HTTP {r.status_code}"
+
+
+def ig_container_has_video(cid):
+    """True if Instagram already received the video despite an error response."""
+    # Only FINISHED is trusted: a fresh resumable container can already read IN_PROGRESS
+    # before any bytes arrive, so treating that as success could hang on a bad container.
+    try:
+        s = ig_graph("GET", f"/{cid}", {"fields": "status_code,status"})
+    except Exception:  # noqa: BLE001
+        return False
+    print(f"[instagram] container {cid} status after error: {s}", flush=True)
+    return s.get("status_code") == "FINISHED"
+
+
+def ig_upload_with_retry(job, up, cid, token):
+    """Send the video, retrying transient rupload errors. Returns None or the last error."""
+    delays = [5, 15, 30]
+    err = None
+    for attempt in range(len(delays) + 1):
+        if attempt:
+            job.update(progress=0, message=f"Instagram upload hiccup ({err}). Retry {attempt}/{len(delays)}…")
+            time.sleep(delays[attempt - 1])
+        err = ig_send_video(job, up, cid, token)
+        if err is None or ig_container_has_video(cid):
+            return None
+    return err
+
+
+def run_instagram(job, up, caption, share_to_feed):
+    user_id, token = ig_creds()
+    job.update(stage="container", message="Creating Reel container…")
+    cid = ig_create_container(user_id, caption, share_to_feed)
+
+    job.update(stage="uploading", message="Sending video to Instagram…")
+    err = ig_upload_with_retry(job, up, cid, token)
+    if err is not None:
+        # Last resort: a fresh container, one more try.
+        job.update(stage="container", progress=0, message="Retrying with a new Reel container…")
+        cid = ig_create_container(user_id, caption, share_to_feed)
+        job.update(stage="uploading", message="Sending video to Instagram…")
+        err = ig_send_video(job, up, cid, token)
+        if err is not None and not ig_container_has_video(cid):
+            raise RuntimeError(f"Instagram upload failed after retries: {err}")
 
     job.update(stage="processing", progress=1, message="Instagram is processing the video…")
     start = time.time()
