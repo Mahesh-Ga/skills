@@ -32,6 +32,7 @@ build/
 *.m4a
 .remotion/
 .cache/
+videos-generated/
 
 # --- OS / editor ---
 .DS_Store

@@ -105,13 +105,16 @@ def ig_graph(method, path, params):
     return data
 
 
-def ig_create_container(user_id, caption, share_to_feed):
-    return ig_graph("POST", f"/{user_id}/media", {
+def ig_create_container(user_id, caption, share_to_feed, thumb_offset_ms=None):
+    params = {
         "media_type": "REELS",
         "upload_type": "resumable",
         "caption": caption,
         "share_to_feed": "true" if share_to_feed else "false",
-    })["id"]
+    }
+    if thumb_offset_ms is not None:
+        params["thumb_offset"] = str(thumb_offset_ms)  # cover = frame at this many ms
+    return ig_graph("POST", f"/{user_id}/media", params)["id"]
 
 
 def ig_send_video(job, up, cid, token):
@@ -163,17 +166,17 @@ def ig_upload_with_retry(job, up, cid, token):
     return err
 
 
-def run_instagram(job, up, caption, share_to_feed):
+def run_instagram(job, up, caption, share_to_feed, thumb_offset_ms=None):
     user_id, token = ig_creds()
     job.update(stage="container", message="Creating Reel container…")
-    cid = ig_create_container(user_id, caption, share_to_feed)
+    cid = ig_create_container(user_id, caption, share_to_feed, thumb_offset_ms)
 
     job.update(stage="uploading", message="Sending video to Instagram…")
     err = ig_upload_with_retry(job, up, cid, token)
     if err is not None:
         # Last resort: a fresh container, one more try.
         job.update(stage="container", progress=0, message="Retrying with a new Reel container…")
-        cid = ig_create_container(user_id, caption, share_to_feed)
+        cid = ig_create_container(user_id, caption, share_to_feed, thumb_offset_ms)
         job.update(stage="uploading", message="Sending video to Instagram…")
         err = ig_send_video(job, up, cid, token)
         if err is not None and not ig_container_has_video(cid):
@@ -360,8 +363,10 @@ class Handler(BaseHTTPRequestHandler):
                 uploads[upload_id]["refs"] = len(platforms)
                 out = {}
                 if "instagram" in platforms:
+                    cover = b.get("coverTime")  # seconds into the video, or None for auto
+                    thumb_ms = max(0, int(round(float(cover) * 1000))) if cover is not None else None
                     out["instagram"] = start_job("instagram", upload_id, run_instagram,
-                                                 caption, bool(b.get("shareToFeed", True)))
+                                                 caption, bool(b.get("shareToFeed", True)), thumb_ms)
                 if "youtube" in platforms:
                     out["youtube"] = start_job("youtube", upload_id, run_youtube,
                                                title, caption, b.get("privacy", "private"))

@@ -33,7 +33,10 @@ export default function App() {
   const [platforms, setPlatforms] = useState({ instagram: true, youtube: true });
   const [privacy, setPrivacy] = useState("private");
   const [shareToFeed, setShareToFeed] = useState(true);
+  const [coverTime, setCoverTime] = useState(null); // seconds; null = Instagram picks
+  const [coverThumb, setCoverThumb] = useState(null); // data URL preview of chosen frame
   const [dragging, setDragging] = useState(false);
+  const videoRef = useRef(null);
 
   const [busy, setBusy] = useState(false);
   const [localProgress, setLocalProgress] = useState(0);
@@ -82,7 +85,26 @@ export default function App() {
     setError("");
     setFile(f);
     setJobs({});
+    setCoverTime(null);
+    setCoverThumb(null);
   };
+
+  // Use the frame currently shown in the preview as the Instagram cover.
+  function pickCoverFrame() {
+    const v = videoRef.current;
+    if (!v) return;
+    v.pause();
+    setCoverTime(v.currentTime);
+    try {
+      const c = document.createElement("canvas");
+      c.width = 180;
+      c.height = Math.round((180 * v.videoHeight) / (v.videoWidth || 1));
+      c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+      setCoverThumb(c.toDataURL("image/jpeg", 0.8));
+    } catch {
+      setCoverThumb(null);
+    }
+  }
 
   const selected = Object.keys(platforms).filter((p) => platforms[p]);
   const ytTitle = (title || caption.split("\n")[0] || "").trim();
@@ -101,7 +123,7 @@ export default function App() {
       const res = await fetch("/api/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ uploadId, caption, title: ytTitle, platforms: selected, privacy, shareToFeed }),
+        body: JSON.stringify({ uploadId, caption, title: ytTitle, platforms: selected, privacy, shareToFeed, coverTime }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Publish failed");
@@ -123,6 +145,8 @@ export default function App() {
     setJobs({});
     setError("");
     setLocalProgress(0);
+    setCoverTime(null);
+    setCoverThumb(null);
     if (inputRef.current) inputRef.current.value = "";
   }
 
@@ -160,7 +184,7 @@ export default function App() {
             onDrop={(e) => { e.preventDefault(); setDragging(false); !busy && pickFile(e.dataTransfer.files[0]); }}
           >
             {previewUrl ? (
-              <video src={previewUrl} controls muted className="preview" onClick={(e) => e.stopPropagation()} />
+              <video ref={videoRef} src={previewUrl} controls muted className="preview" onClick={(e) => e.stopPropagation()} />
             ) : (
               <div className="drop-empty">
                 <strong>Browse a file</strong> or drop it here
@@ -176,6 +200,23 @@ export default function App() {
               {!busy && (
                 <button type="button" className="link" onClick={() => inputRef.current?.click()}>Change</button>
               )}
+            </div>
+          )}
+          {file && platforms.instagram && (
+            <div className="cover-pick">
+              <label className="label">Instagram cover</label>
+              <div className="cover-row">
+                {coverThumb && <img src={coverThumb} alt="Chosen cover frame" className="cover-thumb" />}
+                <span className="muted">
+                  {coverTime == null ? "Auto (Instagram picks)" : `Frame at ${coverTime.toFixed(2)}s`}
+                </span>
+                <button type="button" disabled={busy} onClick={pickCoverFrame}>Use this frame</button>
+                {coverTime != null && (
+                  <button type="button" className="link" disabled={busy}
+                    onClick={() => { setCoverTime(null); setCoverThumb(null); }}>Reset</button>
+                )}
+              </div>
+              <span className="muted">Pause the preview on the frame you want, then click "Use this frame".</span>
             </div>
           )}
         </section>
